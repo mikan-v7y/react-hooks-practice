@@ -11,6 +11,21 @@ export const ContactForm = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
 
+    if (!name.value) {
+      alert("名前を入力してください");
+      return;
+    }
+
+    if (!email.value.includes("@")) {
+      alert("正しいメールアドレスを入力してください");
+      return;
+    }
+
+    if (message.value.length < 10) {
+      alert("メッセージは10文字以上入力してください");
+      return;
+    }
+
     alert(`正常に送信されました`)
 
     setSubmittedData({ name: name.value, email: email.value, message: message.value });
