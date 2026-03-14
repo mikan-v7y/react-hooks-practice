@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useInput } from "../hooks/useInput";
 
 export const ContactForm = () => {
@@ -5,10 +6,14 @@ export const ContactForm = () => {
   const email = useInput("");
   const message = useInput("")
 
+  const [submittedData, setSubmittedData] = useState(null);
+
   const handleSubmit = (e) => {
     e.preventDefault();
 
     alert(`正常に送信されました`)
+
+    setSubmittedData({ name: name.value, email: email.value, message: message.value });
 
     name.reset();
     email.reset();
@@ -39,8 +44,7 @@ export const ContactForm = () => {
         </div>
 
         <div>
-          <input
-            type="text"
+          <textarea
             placeholder="Message"
             value={message.value}
             onChange={message.onChange}
@@ -49,6 +53,15 @@ export const ContactForm = () => {
 
         <button type="submit">Submit</button>
       </form>
+
+      {submittedData && (
+        <div>
+          <h3>前回の送信内容:</h3>
+          <p>Name: {submittedData.name}</p>
+          <p>Email: {submittedData.email}</p>
+          <p>Message: {submittedData.message}</p>
+        </div>
+      )}
     </>
   );
 };
