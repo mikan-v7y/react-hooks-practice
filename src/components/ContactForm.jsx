@@ -1,38 +1,17 @@
 import { useState } from "react";
-import { useInput } from "../hooks/useInput";
+import { useContactForm } from "../hooks/useContactForm";
 
 export const ContactForm = () => {
-  const name = useInput("");
-  const email = useInput("");
-  const message = useInput("")
-
+  const { formValues, onChange, reset, validate } = useContactForm();
   const [submittedData, setSubmittedData] = useState(null);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-
-    if (!name.value) {
-      alert("名前を入力してください");
-      return;
+    if (validate()) {
+      setSubmittedData(formValues);
+      alert("正常に送信されました");
+      reset();
     }
-
-    if (!email.value.includes("@")) {
-      alert("正しいメールアドレスを入力してください");
-      return;
-    }
-
-    if (message.value.length < 10) {
-      alert("メッセージは10文字以上入力してください");
-      return;
-    }
-
-    alert(`正常に送信されました`)
-
-    setSubmittedData({ name: name.value, email: email.value, message: message.value });
-
-    name.reset();
-    email.reset();
-    message.reset();
   };
 
   return (
@@ -43,26 +22,29 @@ export const ContactForm = () => {
         <div>
           <input
             type="text"
+            name="name"
             placeholder="Name"
-            value={name.value}
-            onChange={name.onChange}
+            value={formValues.name}
+            onChange={onChange}
           />
         </div>
 
         <div>
           <input
             type="email"
+            name="email"
             placeholder="Email"
-            value={email.value}
-            onChange={email.onChange}
+            value={formValues.email}
+            onChange={onChange}
           />
         </div>
 
         <div>
           <textarea
+            name="message"
             placeholder="Message"
-            value={message.value}
-            onChange={message.onChange}
+            value={formValues.message}
+            onChange={onChange}
           />
         </div>
 
